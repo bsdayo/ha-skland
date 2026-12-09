@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to Skland",
+        "description": "Scan the QR code below with the Skland App and confirm login on your phone, then click Submit. Each QR code is valid for about 2 minutes.",
+        "data": {
+          "qr_code": "Login QR code",
+          "refresh_qr": "Generate a new QR code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Skland",
+        "description": "Your Skland credentials have expired. Scan the QR code below with the Skland App to sign in again, then click Submit.",
+        "data": {
+          "qr_code": "Login QR code",
+          "refresh_qr": "Generate a new QR code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to Hypergryph or Skland servers.",
+      "invalid_auth": "Authentication failed. A new QR code has been generated; please scan again.",
+      "no_characters": "No bound Arknights or Arknights: Endfield characters were found on this Skland account.",
+      "qr_expired": "The QR code has expired. A new QR code has been generated; please scan again.",
+      "qr_not_confirmed": "Login has not been confirmed yet. Please scan and confirm in the Skland App, then click Submit again.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This Skland account is already configured.",
+      "reauth_account_mismatch": "The scanned Skland account does not match the existing integration entry.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Skland Options",
+        "description": "Configure how often Home Assistant polls Skland for game data.",
+        "data": {
+          "scan_interval": "Polling interval (minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "arknights_sanity": {
+        "name": "Arknights Sanity ({nickname})",
+        "unit_of_measurement": "Sanity"
+      },
+      "arknights_max_sanity": {
+        "name": "Arknights Max Sanity ({nickname})",
+        "unit_of_measurement": "Sanity"
+      },
+      "arknights_full_recovery_time": {
+        "name": "Arknights Full Recovery Time ({nickname})"
+      },
+      "arknights_daily_progress": {
+        "name": "Arknights Daily Progress ({nickname})",
+        "unit_of_measurement": "pts"
+      },
+      "arknights_weekly_progress": {
+        "name": "Arknights Weekly Progress ({nickname})",
+        "unit_of_measurement": "pts"
+      },
+      "endfield_sanity": {
+        "name": "Endfield Sanity ({nickname})",
+        "unit_of_measurement": "Sanity"
+      },
+      "endfield_max_sanity": {
+        "name": "Endfield Max Sanity ({nickname})",
+        "unit_of_measurement": "Sanity"
+      },
+      "endfield_full_recovery_time": {
+        "name": "Endfield Full Recovery Time ({nickname})"
+      },
+      "endfield_daily_progress": {
+        "name": "Endfield Daily Progress ({nickname})",
+        "unit_of_measurement": "pts"
+      },
+      "endfield_weekly_progress": {
+        "name": "Endfield Weekly Progress ({nickname})",
+        "unit_of_measurement": "pts"
+      },
+      "last_sync": {
+        "name": "Last Sync"
+      }
+    }
+  }
+}

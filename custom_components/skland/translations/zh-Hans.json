@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "登录森空岛",
+        "description": "请使用手机上的森空岛 App 扫描下方二维码并在手机端确认登录，完成后点击「提交」。二维码有效期约 2 分钟。",
+        "data": {
+          "qr_code": "扫码登录二维码",
+          "refresh_qr": "重新生成二维码"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新登录森空岛",
+        "description": "当前森空岛凭证已失效，请使用森空岛 App 扫描下方二维码重新确认登录，完成后点击「提交」。",
+        "data": {
+          "qr_code": "扫码登录二维码",
+          "refresh_qr": "重新生成二维码"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接到鹰角或森空岛服务器，请检查网络。",
+      "invalid_auth": "登录认证失败，已重新生成二维码，请再次扫码。",
+      "no_characters": "该森空岛账号下未找到已绑定的明日方舟或终末地角色。",
+      "qr_expired": "二维码已过期，已自动刷新，请重新扫码。",
+      "qr_not_confirmed": "尚未在森空岛 App 确认登录，请先扫码并确认后再点击提交。",
+      "unknown": "发生未知错误，请查看 Home Assistant 日志。"
+    },
+    "abort": {
+      "already_configured": "该森空岛账号已配置。",
+      "reauth_account_mismatch": "扫码登录的森空岛账号与当前集成条目的账号不一致。",
+      "reauth_successful": "重新登录成功。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "森空岛选项",
+        "description": "设置 Home Assistant 轮询森空岛数据的频率。",
+        "data": {
+          "scan_interval": "轮询间隔（分钟）"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "arknights_sanity": {
+        "name": "明日方舟理智 ({nickname})",
+        "unit_of_measurement": "理智"
+      },
+      "arknights_max_sanity": {
+        "name": "明日方舟理智上限 ({nickname})",
+        "unit_of_measurement": "理智"
+      },
+      "arknights_full_recovery_time": {
+        "name": "明日方舟理智预计回满时间 ({nickname})"
+      },
+      "arknights_daily_progress": {
+        "name": "明日方舟日常进度 ({nickname})",
+        "unit_of_measurement": "活跃度"
+      },
+      "arknights_weekly_progress": {
+        "name": "明日方舟周常进度 ({nickname})",
+        "unit_of_measurement": "活跃度"
+      },
+      "endfield_sanity": {
+        "name": "终末地理智 ({nickname})",
+        "unit_of_measurement": "理智"
+      },
+      "endfield_max_sanity": {
+        "name": "终末地理智上限 ({nickname})",
+        "unit_of_measurement": "理智"
+      },
+      "endfield_full_recovery_time": {
+        "name": "终末地理智预计回满时间 ({nickname})"
+      },
+      "endfield_daily_progress": {
+        "name": "终末地日常进度 ({nickname})",
+        "unit_of_measurement": "活跃度"
+      },
+      "endfield_weekly_progress": {
+        "name": "终末地周常进度 ({nickname})",
+        "unit_of_measurement": "活跃度"
+      },
+      "last_sync": {
+        "name": "最后同步时间"
+      }
+    }
+  }
+}

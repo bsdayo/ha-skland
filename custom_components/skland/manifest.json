@@ -1,0 +1,12 @@
+{
+  "domain": "skland",
+  "name": "Skland",
+  "codeowners": ["@bsdayo"],
+  "config_flow": true,
+  "documentation": "https://github.com/bsdayo/ha-skland",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/bsdayo/ha-skland/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
