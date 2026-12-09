@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="custom_components/skland/brand/icon.png" alt="Skland" width="96" />
+</p>
+
 # Skland for Home Assistant
 
 轻量级森空岛（Skland）Home Assistant 自定义集成，支持通过森空岛 App **二维码扫码登录**，无需外部依赖，暴露《明日方舟》与《明日方舟：终末地》的理智及相关进度实体。
