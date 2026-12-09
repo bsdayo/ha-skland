@@ -52,7 +52,15 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "clue_exchange_active": {
+        "name": "Clue Exchange Active"
+      }
+    },
     "sensor": {
+      "player_name": {
+        "name": "Player Name"
+      },
       "sanity": {
         "name": "Sanity",
         "unit_of_measurement": "Sanity"
@@ -61,16 +69,162 @@
         "name": "Max Sanity",
         "unit_of_measurement": "Sanity"
       },
-      "full_recovery_time": {
-        "name": "Full Recovery Time"
+      "sanity_full_recovery_time": {
+        "name": "Sanity Full Recovery Time"
       },
-      "daily_progress": {
-        "name": "Daily Progress",
+      "daily_missions": {
+        "name": "Daily Missions",
         "unit_of_measurement": "pts"
       },
-      "weekly_progress": {
-        "name": "Weekly Progress",
+      "weekly_missions": {
+        "name": "Weekly Missions",
         "unit_of_measurement": "pts"
+      },
+      "annihilation_reward": {
+        "name": "Annihilation Reward",
+        "unit_of_measurement": "Orundum"
+      },
+      "data_supplement_instrument": {
+        "name": "Data Supplement Instrument"
+      },
+      "data_supplement_stick": {
+        "name": "Data Supplement Stick"
+      },
+      "stationary_security_service_reset_time": {
+        "name": "Stationary Security Service Reset Time"
+      },
+      "drones": {
+        "name": "Drones"
+      },
+      "drones_full_recovery_time": {
+        "name": "Drones Full Recovery Time"
+      },
+      "factory_stock": {
+        "name": "Factory Stock"
+      },
+      "trading_post_orders": {
+        "name": "Trading Post Orders"
+      },
+      "dormitory_rested_operators": {
+        "name": "Dormitory Rested Operators"
+      },
+      "distracted_operators": {
+        "name": "Distracted Operators"
+      },
+      "recruitment_slots_ready": {
+        "name": "Recruitment Slots Ready"
+      },
+      "recruitment_completion_time": {
+        "name": "Recruitment Completion Time"
+      },
+      "recruitment_tag_refreshes": {
+        "name": "Recruitment Tag Refreshes"
+      },
+      "recruitment_refresh_recovery_time": {
+        "name": "Recruitment Refresh Recovery Time"
+      },
+      "training_room_completion_time": {
+        "name": "Training Room Completion Time"
+      },
+      "reception_room_clues": {
+        "name": "Reception Room Clues"
+      },
+      "clue_exchange_completion_time": {
+        "name": "Clue Exchange Completion Time"
+      },
+      "doctor_level": {
+        "name": "Doctor Level",
+        "unit_of_measurement": "Lv"
+      },
+      "main_theme_progress": {
+        "name": "Main Theme Progress"
+      },
+      "hired_operators": {
+        "name": "Hired Operators"
+      },
+      "outfits": {
+        "name": "Outfits"
+      },
+      "furniture": {
+        "name": "Furniture"
+      },
+      "medals": {
+        "name": "Medals"
+      },
+      "monthly_card_expiration_time": {
+        "name": "Monthly Card Expiration Time"
+      },
+      "hire_date": {
+        "name": "Hire Date"
+      },
+      "last_online_time": {
+        "name": "Last Online Time"
+      },
+      "daily_activity": {
+        "name": "Daily Activity",
+        "unit_of_measurement": "pts"
+      },
+      "weekly_routine": {
+        "name": "Weekly Routine",
+        "unit_of_measurement": "pts"
+      },
+      "protocol_pass_level": {
+        "name": "Protocol Pass Level",
+        "unit_of_measurement": "Lv"
+      },
+      "authority_level": {
+        "name": "Authority Level",
+        "unit_of_measurement": "Lv"
+      },
+      "exploration_level": {
+        "name": "Exploration Level",
+        "unit_of_measurement": "Lv"
+      },
+      "main_mission": {
+        "name": "Main Mission"
+      },
+      "control_nexus_level": {
+        "name": "Control Nexus Level",
+        "unit_of_measurement": "Lv"
+      },
+      "aurylene": {
+        "name": "Aurylene"
+      },
+      "storage_crates": {
+        "name": "Storage Crates"
+      },
+      "operators": {
+        "name": "Operators"
+      },
+      "weapons": {
+        "name": "Weapons"
+      },
+      "archives": {
+        "name": "Archives"
+      },
+      "path_to_glory_medals": {
+        "name": "Path to Glory Medals"
+      },
+      "regional_stock_bills": {
+        "name": "Regional Stock Bills"
+      },
+      "outpost_stock_bills": {
+        "name": "Outpost Stock Bills"
+      },
+      "region_stock_bills": {
+        "name": "{region} Stock Bills"
+      },
+      "outpost_stock_bills_item": {
+        "name": "{outpost} Stock Bills"
+      },
+      "awakening_date": {
+        "name": "Awakening Date"
+      },
+      "last_login_time": {
+        "name": "Last Login Time"
+      },
+      "game_save_time": {
+        "name": "Game Save Time"
       },
       "last_sync": {
         "name": "Last Sync"

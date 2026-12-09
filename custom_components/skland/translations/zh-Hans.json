@@ -52,7 +52,15 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "clue_exchange_active": {
+        "name": "线索交流中"
+      }
+    },
     "sensor": {
+      "player_name": {
+        "name": "玩家名称"
+      },
       "sanity": {
         "name": "理智",
         "unit_of_measurement": "理智"
@@ -61,16 +69,162 @@
         "name": "理智上限",
         "unit_of_measurement": "理智"
       },
-      "full_recovery_time": {
-        "name": "理智预计回满时间"
+      "sanity_full_recovery_time": {
+        "name": "理智回满时间"
       },
-      "daily_progress": {
-        "name": "日常进度",
+      "daily_missions": {
+        "name": "日常任务",
         "unit_of_measurement": "活跃度"
       },
-      "weekly_progress": {
-        "name": "周常进度",
+      "weekly_missions": {
+        "name": "周常任务",
         "unit_of_measurement": "活跃度"
+      },
+      "annihilation_reward": {
+        "name": "剿灭奖励",
+        "unit_of_measurement": "合成玉"
+      },
+      "data_supplement_instrument": {
+        "name": "数据增补仪"
+      },
+      "data_supplement_stick": {
+        "name": "数据增补条"
+      },
+      "stationary_security_service_reset_time": {
+        "name": "保全派驻刷新时间"
+      },
+      "drones": {
+        "name": "无人机"
+      },
+      "drones_full_recovery_time": {
+        "name": "无人机回满时间"
+      },
+      "factory_stock": {
+        "name": "制造站库存"
+      },
+      "trading_post_orders": {
+        "name": "贸易站订单"
+      },
+      "dormitory_rested_operators": {
+        "name": "宿舍已恢复干员"
+      },
+      "distracted_operators": {
+        "name": "疲劳干员"
+      },
+      "recruitment_slots_ready": {
+        "name": "公开招募就绪"
+      },
+      "recruitment_completion_time": {
+        "name": "公开招募完成时间"
+      },
+      "recruitment_tag_refreshes": {
+        "name": "公开招募刷新次数"
+      },
+      "recruitment_refresh_recovery_time": {
+        "name": "公开招募刷新恢复时间"
+      },
+      "training_room_completion_time": {
+        "name": "训练室专精完成时间"
+      },
+      "reception_room_clues": {
+        "name": "会客室线索"
+      },
+      "clue_exchange_completion_time": {
+        "name": "线索交流结束时间"
+      },
+      "doctor_level": {
+        "name": "博士等级",
+        "unit_of_measurement": "级"
+      },
+      "main_theme_progress": {
+        "name": "主线进度"
+      },
+      "hired_operators": {
+        "name": "干员总数"
+      },
+      "outfits": {
+        "name": "时装数量"
+      },
+      "furniture": {
+        "name": "家具保有量"
+      },
+      "medals": {
+        "name": "蚀刻章数量"
+      },
+      "monthly_card_expiration_time": {
+        "name": "月卡到期时间"
+      },
+      "hire_date": {
+        "name": "入职日"
+      },
+      "last_online_time": {
+        "name": "最后在线时间"
+      },
+      "daily_activity": {
+        "name": "每日活跃",
+        "unit_of_measurement": "活跃度"
+      },
+      "weekly_routine": {
+        "name": "每周事务",
+        "unit_of_measurement": "积分"
+      },
+      "protocol_pass_level": {
+        "name": "协议通行证等级",
+        "unit_of_measurement": "级"
+      },
+      "authority_level": {
+        "name": "权限等阶",
+        "unit_of_measurement": "阶"
+      },
+      "exploration_level": {
+        "name": "探索等级",
+        "unit_of_measurement": "级"
+      },
+      "main_mission": {
+        "name": "主线任务"
+      },
+      "control_nexus_level": {
+        "name": "总控中枢等级",
+        "unit_of_measurement": "级"
+      },
+      "aurylene": {
+        "name": "醚质"
+      },
+      "storage_crates": {
+        "name": "储藏箱"
+      },
+      "operators": {
+        "name": "干员数量"
+      },
+      "weapons": {
+        "name": "武器数量"
+      },
+      "archives": {
+        "name": "档案数量"
+      },
+      "path_to_glory_medals": {
+        "name": "光荣之路"
+      },
+      "regional_stock_bills": {
+        "name": "地区调度券"
+      },
+      "outpost_stock_bills": {
+        "name": "据点调度券"
+      },
+      "region_stock_bills": {
+        "name": "{region} 调度券"
+      },
+      "outpost_stock_bills_item": {
+        "name": "{outpost} 调度券"
+      },
+      "awakening_date": {
+        "name": "苏醒日"
+      },
+      "last_login_time": {
+        "name": "最后登录时间"
+      },
+      "game_save_time": {
+        "name": "游戏存档时间"
       },
       "last_sync": {
         "name": "最后同步时间"
