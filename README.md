@@ -21,17 +21,16 @@ A lightweight, zero-dependency Home Assistant custom integration for **Skland** 
 
 ## 暴露的实体 / Entities
 
-每个绑定的游戏角色会提供以下传感器实体（均来自同一次详情接口响应，默认每 10 分钟轮询一次，可在选项中调整）：
+每个绑定的游戏角色会注册为一个独立的 Home Assistant Service（以不可变的 UID / Role ID 命名，支持多森空岛账号与多区服并存，不受游戏改名影响），并提供以下传感器实体（均来自同一次详情接口响应，默认每 10 分钟轮询一次，可在选项中调整）：
 
 | 实体 / Entity | 说明 / Description |
 | --- | --- |
-| 理智 / Sanity | 当前理智（方舟含基于回满时间的本地恢复估算并保留溢出值；终末地保留服务器返回值，缺失时显示为 `unknown` 而非 `0`），属性中包含上限、原始值、预计回满时间等 |
-| 理智上限 / Max Sanity | 当前账号理智上限 |
+| 理智 / Sanity | 当前理智（方舟含基于回满时间的本地恢复估算并保留溢出值；终末地保留服务器返回值，缺失时显示为 `unknown` 而非 `0`），属性中包含上限、原始值、预计回满时间、当前昵称等 |
+| 理智上限 / Max Sanity | 当前角色理智上限 |
 | 理智预计回满时间 / Full Recovery Time | `timestamp` 实体，Home Assistant 前端可直接显示倒计时 |
 | 日常进度 / Daily Progress | 每日任务活跃度（属性中含最大值与完成状态） |
 | 周常进度 / Weekly Progress | 每周事务进度（属性中含最大值与完成状态） |
-
-每个森空岛账号还会提供一个诊断实体：**最后同步时间 / Last Sync**。
+| 最后同步时间 / Last Sync | 诊断实体，记录该角色最近一次成功同步的时间 |
 
 ---
 

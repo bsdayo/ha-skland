@@ -24,6 +24,11 @@ from .api import RoleStatusData, SklandRole
 from .const import APP_CODE_ARKNIGHTS, APP_CODE_ENDFIELD, DOMAIN
 from .coordinator import SklandCoordinator
 
+_FALLBACK_GAME_NAMES: dict[str, str] = {
+    APP_CODE_ARKNIGHTS: "Arknights",
+    APP_CODE_ENDFIELD: "Arknights: Endfield",
+}
+
 
 def _sanity_attributes(role: SklandRole, data: RoleStatusData) -> dict[str, Any]:
     """Build extra state attributes for the sanity sensor."""
@@ -73,75 +78,76 @@ class SklandRoleSensorDescription(SensorEntityDescription):
     attrs_fn: Callable[[SklandRole, RoleStatusData], dict[str, Any]] | None = None
 
 
-def _build_role_descriptions(
-    app_code: str,
-) -> tuple[SklandRoleSensorDescription, ...]:
-    """Create localized sensor descriptions for Arknights or Endfield."""
-    prefix = "arknights" if app_code == APP_CODE_ARKNIGHTS else "endfield"
-    sanity_icon = (
-        "mdi:lightning-bolt"
-        if app_code == APP_CODE_ARKNIGHTS
-        else "mdi:lightning-bolt-circle"
-    )
-    return (
-        SklandRoleSensorDescription(
-            key="sanity",
-            translation_key=f"{prefix}_sanity",
-            icon=sanity_icon,
-            state_class=SensorStateClass.MEASUREMENT,
-            value_fn=lambda data: data.sanity,
-            attrs_fn=_sanity_attributes,
+ROLE_SENSOR_DESCRIPTIONS: tuple[SklandRoleSensorDescription, ...] = (
+    SklandRoleSensorDescription(
+        key="sanity",
+        translation_key="sanity",
+        icon="mdi:lightning-bolt",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda data: data.sanity,
+        attrs_fn=_sanity_attributes,
+    ),
+    SklandRoleSensorDescription(
+        key="max_sanity",
+        translation_key="max_sanity",
+        icon="mdi:gauge-full",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda data: data.max_sanity,
+    ),
+    SklandRoleSensorDescription(
+        key="full_recovery_time",
+        translation_key="full_recovery_time",
+        icon="mdi:clock-check-outline",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        value_fn=lambda data: data.full_recovery_at,
+    ),
+    SklandRoleSensorDescription(
+        key="daily_progress",
+        translation_key="daily_progress",
+        icon="mdi:calendar-today",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda data: data.daily_current,
+        attrs_fn=lambda _role, data: _progress_attributes(
+            data.daily_current, data.daily_total
         ),
-        SklandRoleSensorDescription(
-            key="max_sanity",
-            translation_key=f"{prefix}_max_sanity",
-            icon="mdi:gauge-full",
-            state_class=SensorStateClass.MEASUREMENT,
-            value_fn=lambda data: data.max_sanity,
+    ),
+    SklandRoleSensorDescription(
+        key="weekly_progress",
+        translation_key="weekly_progress",
+        icon="mdi:calendar-week",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda data: data.weekly_current,
+        attrs_fn=lambda _role, data: _progress_attributes(
+            data.weekly_current, data.weekly_total
         ),
-        SklandRoleSensorDescription(
-            key="full_recovery_time",
-            translation_key=f"{prefix}_full_recovery_time",
-            icon="mdi:clock-check-outline",
-            device_class=SensorDeviceClass.TIMESTAMP,
-            value_fn=lambda data: data.full_recovery_at,
-        ),
-        SklandRoleSensorDescription(
-            key="daily_progress",
-            translation_key=f"{prefix}_daily_progress",
-            icon="mdi:calendar-today",
-            state_class=SensorStateClass.MEASUREMENT,
-            value_fn=lambda data: data.daily_current,
-            attrs_fn=lambda _role, data: _progress_attributes(
-                data.daily_current, data.daily_total
-            ),
-        ),
-        SklandRoleSensorDescription(
-            key="weekly_progress",
-            translation_key=f"{prefix}_weekly_progress",
-            icon="mdi:calendar-week",
-            state_class=SensorStateClass.MEASUREMENT,
-            value_fn=lambda data: data.weekly_current,
-            attrs_fn=lambda _role, data: _progress_attributes(
-                data.weekly_current, data.weekly_total
-            ),
-        ),
-    )
+    ),
+    SklandRoleSensorDescription(
+        key="last_sync",
+        translation_key="last_sync",
+        icon="mdi:sync",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda data: data.updated_at,
+    ),
+)
 
 
-ROLE_DESCRIPTIONS: dict[str, tuple[SklandRoleSensorDescription, ...]] = {
-    APP_CODE_ARKNIGHTS: _build_role_descriptions(APP_CODE_ARKNIGHTS),
-    APP_CODE_ENDFIELD: _build_role_descriptions(APP_CODE_ENDFIELD),
-}
-
-
-def _account_device_info(coordinator: SklandCoordinator) -> DeviceInfo:
-    """Return shared service DeviceInfo for a Skland account."""
+def _role_device_info(coordinator: SklandCoordinator, role: SklandRole) -> DeviceInfo:
+    """Return service DeviceInfo for a single bound game role."""
+    fallback_game = _FALLBACK_GAME_NAMES.get(role.app_code, role.app_code)
     return DeviceInfo(
-        identifiers={(DOMAIN, coordinator.skland_user_id)},
-        name=coordinator.device_name,
+        identifiers={
+            (
+                DOMAIN,
+                f"{coordinator.skland_user_id}_{role.app_code}_{role.server_id}_{role.role_id}",
+            )
+        },
+        translation_key=role.app_code,
+        translation_placeholders={"role_id": role.role_id},
+        name=f"{fallback_game} ({role.role_id})",
         manufacturer="Hypergryph",
-        model="Skland",
+        model=role.server_name or None,
+        serial_number=role.role_id,
         entry_type=DeviceEntryType.SERVICE,
     )
 
@@ -153,18 +159,16 @@ async def async_setup_entry(
 ) -> None:
     """Set up Skland sensors from a config entry."""
     coordinator = entry.runtime_data
-    entities: list[SensorEntity] = [SklandLastSyncSensor(coordinator)]
-
-    for role in coordinator.roles:
-        descriptions = ROLE_DESCRIPTIONS.get(role.app_code, ())
-        for description in descriptions:
-            entities.append(SklandRoleSensor(coordinator, role, description))
-
+    entities: list[SensorEntity] = [
+        SklandRoleSensor(coordinator, role, description)
+        for role in coordinator.roles
+        for description in ROLE_SENSOR_DESCRIPTIONS
+    ]
     async_add_entities(entities)
 
 
 class SklandRoleSensor(CoordinatorEntity[SklandCoordinator], SensorEntity):
-    """Sensor exposing sanity or mission progress for a bound game role."""
+    """Sensor exposing sanity, progress, or sync time for a bound game role."""
 
     _attr_has_entity_name = True
 
@@ -182,8 +186,7 @@ class SklandRoleSensor(CoordinatorEntity[SklandCoordinator], SensorEntity):
             f"{coordinator.skland_user_id}_{role.app_code}_"
             f"{role.server_id}_{role.role_id}_{description.key}"
         )
-        self._attr_translation_placeholders = {"nickname": role.nickname}
-        self._attr_device_info = _account_device_info(coordinator)
+        self._attr_device_info = _role_device_info(coordinator, role)
         self._sync_from_coordinator()
 
     @property
@@ -191,7 +194,7 @@ class SklandRoleSensor(CoordinatorEntity[SklandCoordinator], SensorEntity):
         """Return latest status snapshot for this role."""
         if self.coordinator.data is None:
             return None
-        return self.coordinator.data.roles.get(self._role.role_key)
+        return self.coordinator.data.get(self._role.role_key)
 
     @property
     def available(self) -> bool:
@@ -212,36 +215,6 @@ class SklandRoleSensor(CoordinatorEntity[SklandCoordinator], SensorEntity):
             self._attr_extra_state_attributes = self._description.attrs_fn(
                 self._role, data
             )
-
-    @callback
-    def _handle_coordinator_update(self) -> None:
-        """Handle updated data from the coordinator."""
-        self._sync_from_coordinator()
-        super()._handle_coordinator_update()
-
-
-class SklandLastSyncSensor(CoordinatorEntity[SklandCoordinator], SensorEntity):
-    """Diagnostic sensor recording the last successful Skland sync timestamp."""
-
-    _attr_has_entity_name = True
-    _attr_translation_key = "last_sync"
-    _attr_device_class = SensorDeviceClass.TIMESTAMP
-    _attr_entity_category = EntityCategory.DIAGNOSTIC
-    _attr_icon = "mdi:sync"
-
-    def __init__(self, coordinator: SklandCoordinator) -> None:
-        super().__init__(coordinator)
-        self._attr_unique_id = f"{coordinator.skland_user_id}_last_sync"
-        self._attr_device_info = _account_device_info(coordinator)
-        self._sync_from_coordinator()
-
-    def _sync_from_coordinator(self) -> None:
-        """Sync last successful coordinator update timestamp."""
-        self._attr_native_value = (
-            self.coordinator.data.last_updated
-            if self.coordinator.data is not None
-            else None
-        )
 
     @callback
     def _handle_coordinator_update(self) -> None:

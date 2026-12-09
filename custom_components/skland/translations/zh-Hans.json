@@ -43,44 +43,33 @@
       }
     }
   },
+  "device": {
+    "arknights": {
+      "name": "明日方舟 ({role_id})"
+    },
+    "endfield": {
+      "name": "明日方舟：终末地 ({role_id})"
+    }
+  },
   "entity": {
     "sensor": {
-      "arknights_sanity": {
-        "name": "明日方舟理智 ({nickname})",
+      "sanity": {
+        "name": "理智",
         "unit_of_measurement": "理智"
       },
-      "arknights_max_sanity": {
-        "name": "明日方舟理智上限 ({nickname})",
+      "max_sanity": {
+        "name": "理智上限",
         "unit_of_measurement": "理智"
       },
-      "arknights_full_recovery_time": {
-        "name": "明日方舟理智预计回满时间 ({nickname})"
+      "full_recovery_time": {
+        "name": "理智预计回满时间"
       },
-      "arknights_daily_progress": {
-        "name": "明日方舟日常进度 ({nickname})",
+      "daily_progress": {
+        "name": "日常进度",
         "unit_of_measurement": "活跃度"
       },
-      "arknights_weekly_progress": {
-        "name": "明日方舟周常进度 ({nickname})",
-        "unit_of_measurement": "活跃度"
-      },
-      "endfield_sanity": {
-        "name": "终末地理智 ({nickname})",
-        "unit_of_measurement": "理智"
-      },
-      "endfield_max_sanity": {
-        "name": "终末地理智上限 ({nickname})",
-        "unit_of_measurement": "理智"
-      },
-      "endfield_full_recovery_time": {
-        "name": "终末地理智预计回满时间 ({nickname})"
-      },
-      "endfield_daily_progress": {
-        "name": "终末地日常进度 ({nickname})",
-        "unit_of_measurement": "活跃度"
-      },
-      "endfield_weekly_progress": {
-        "name": "终末地周常进度 ({nickname})",
+      "weekly_progress": {
+        "name": "周常进度",
         "unit_of_measurement": "活跃度"
       },
       "last_sync": {

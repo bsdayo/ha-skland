@@ -39,7 +39,6 @@ from .api import (
     SklandAuthError,
     SklandClient,
     SklandConnectionError,
-    SklandRole,
 )
 from .const import (
     CONF_ACCESS_TOKEN,
@@ -58,17 +57,6 @@ from .const import (
 )
 
 _LOGGER = logging.getLogger(__name__)
-
-
-def _build_entry_title(user_id: str, roles: list[SklandRole]) -> str:
-    """Pick a concise human-readable entry title from bound roles."""
-    for role in roles:
-        if role.is_default and role.nickname:
-            return f"Skland ({role.nickname})"
-    for role in roles:
-        if role.nickname:
-            return f"Skland ({role.nickname})"
-    return f"Skland ({user_id})"
 
 
 class SklandConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -217,7 +205,7 @@ class SklandConfigFlow(ConfigFlow, domain=DOMAIN):
 
         self._abort_if_unique_id_configured()
         return self.async_create_entry(
-            title=_build_entry_title(creds.user_id, roles),
+            title=f"Skland ({creds.user_id})",
             data=entry_data,
         )
 

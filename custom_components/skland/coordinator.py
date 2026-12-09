@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -29,15 +28,7 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 
 
-@dataclass(frozen=True, slots=True)
-class SklandCoordinatorData:
-    """Data snapshot returned by SklandCoordinator."""
-
-    roles: dict[str, RoleStatusData | None]
-    last_updated: datetime
-
-
-class SklandCoordinator(DataUpdateCoordinator[SklandCoordinatorData]):
+class SklandCoordinator(DataUpdateCoordinator[dict[str, RoleStatusData | None]]):
     """Coordinate polling of all bound game roles for a single Skland account."""
 
     def __init__(
@@ -50,7 +41,6 @@ class SklandCoordinator(DataUpdateCoordinator[SklandCoordinatorData]):
         self.client = client
         self.roles = roles
         self.skland_user_id: str = str(entry.data[CONF_USER_ID])
-        self.device_name: str = entry.title
 
         scan_interval = entry.options.get(
             CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL_MINUTES
@@ -63,7 +53,7 @@ class SklandCoordinator(DataUpdateCoordinator[SklandCoordinatorData]):
             update_interval=timedelta(minutes=scan_interval),
         )
 
-    async def _async_update_data(self) -> SklandCoordinatorData:
+    async def _async_update_data(self) -> dict[str, RoleStatusData | None]:
         """Fetch latest status for all bound Arknights and Endfield roles."""
         results: dict[str, RoleStatusData | None] = {}
         failures = 0
@@ -79,9 +69,8 @@ class SklandCoordinator(DataUpdateCoordinator[SklandCoordinatorData]):
                 last_error = err
                 results[role.role_key] = None
                 _LOGGER.warning(
-                    "Failed to update Skland role %s (%s): %s",
+                    "Failed to update Skland role %s: %s",
                     role.role_key,
-                    role.nickname,
                     err,
                 )
 
@@ -90,7 +79,4 @@ class SklandCoordinator(DataUpdateCoordinator[SklandCoordinatorData]):
                 f"Failed to fetch Skland data for all bound roles: {last_error}"
             ) from last_error
 
-        return SklandCoordinatorData(
-            roles=results,
-            last_updated=datetime.now(tz=UTC),
-        )
+        return results
