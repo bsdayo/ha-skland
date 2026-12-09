@@ -11,7 +11,7 @@ from .coordinator import SklandCoordinator
 
 _FALLBACK_GAME_NAMES: dict[str, str] = {
     APP_CODE_ARKNIGHTS: "Arknights",
-    APP_CODE_ENDFIELD: "Arknights: Endfield",
+    APP_CODE_ENDFIELD: "Endfield",
 }
 
 

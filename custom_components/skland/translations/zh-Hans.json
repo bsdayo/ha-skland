@@ -48,7 +48,7 @@
       "name": "明日方舟 ({role_id})"
     },
     "endfield": {
-      "name": "明日方舟：终末地 ({role_id})"
+      "name": "终末地 ({role_id})"
     }
   },
   "entity": {
